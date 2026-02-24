@@ -1,3 +1,5 @@
+### Зависимости проекта
+```text
 annotated-doc==0.0.4
 annotated-types==0.7.0
 anyio==4.12.1
@@ -45,3 +47,4 @@ ultralytics==8.4.14
 ultralytics-thop==2.0.18
 urllib3==2.6.3
 uvicorn==0.41.0
+```
