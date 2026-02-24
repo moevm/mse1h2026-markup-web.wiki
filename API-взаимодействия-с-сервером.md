@@ -20,7 +20,7 @@
 2.  **`/predict/{dataset_name}`**
     * Принимает JSON вида
     ```json
-    ['image1.jpg', 'image2.jpg']
+    ["image1.jpg", "image2.jpg"]
     ``` 
     * Отправляет файлы в модель для разметки.
     * Возвращает JSON с аннотациями:
@@ -44,7 +44,7 @@
 3.  **`/train/{dataset_name}`**
     * Принимает JSON вида
     ```json
-    ['image1.jpg', 'image2.jpg']
+    ["image1.jpg", "image2.jpg"]
     ``` 
     * Дообучает модель.
     * Возвращает статус:
