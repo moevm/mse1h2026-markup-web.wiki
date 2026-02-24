@@ -18,3 +18,4 @@
 - Html
 - CSS
 - JS
+- YAML
