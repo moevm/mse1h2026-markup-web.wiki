@@ -1,3 +1,7 @@
 # POST запросы
- - "/predict/{dataset_name}"
- - "/upload/{dataset_name}"
+ 1. "/predict/{dataset_name}"
+    - Принимает
+    - Возвращает
+ 2. "/upload/{dataset_name}"
+    - Принимает
+    - Возвращает
