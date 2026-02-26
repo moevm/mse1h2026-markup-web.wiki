@@ -58,7 +58,7 @@
 # GET-запргосы
 1. **`/api/{getDatasets}`**
     - возвращает json формата
-    ```
+    ```json
     [
         {
             "id": 1,
@@ -68,7 +68,7 @@
             "inwork_size": 0,
             "path": "/asd/asdd/hello_world-dataset-0",
             "average_percent_success": 0.0
-  },
-  ...
-]
+        },
+        ...
+    ]
     ```
