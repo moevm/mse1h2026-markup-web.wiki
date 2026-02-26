@@ -55,3 +55,20 @@
       "dataset": "dataset_name"
     }
     ```
+# GET-запргосы
+1. **`/api/{getDatasets}`**
+    - возвращает json формата
+    ```
+    [
+        {
+            "id": 1,
+            "name": "Первый датасет",
+            "status": { "id": 0, "name": "Just load" },
+            "total_size": 3000,
+            "inwork_size": 0,
+            "path": "/asd/asdd/hello_world-dataset-0",
+            "average_percent_success": 0.0
+  },
+  ...
+]
+    ```
