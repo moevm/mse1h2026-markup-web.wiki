@@ -55,7 +55,7 @@
       "dataset": "dataset_name"
     }
     ```
-# GET-запргосы
+# GET-запросы
 1. **`/api/{getDatasets}`**
     - возвращает json формата
     ```json
