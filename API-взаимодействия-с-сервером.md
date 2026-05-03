@@ -1,10 +1,39 @@
 # POST запросы
 
 1.  **`/api/datasets/{dataset_id}/classes`**
-    * Принимает список классов датасетв в формате json.
-    * сохраняет их в базе данных
+    * Принимает список классов датасетов в формате json
+    * Сохраняет их в базе данных
 
-2.  **`/predict/{dataset_name}`**
+2.  **`/api/addDataset`**
+    * Принимает путь к датасету
+    * Сохраняет петь к датасету в базе данных
+    * Возвращает json формата
+     ```json
+         {
+            "id": dataset.id,
+            "name": dataset.name,
+            "status": {"id": 0, "name": "Just Load"},
+            "total_size": dataset.total_size,
+            "inwork_size": 0,
+            "path": dataset.path,
+            "average_percent_success": None,
+            "current_model_architecture": dataset.current_model_architecture,
+            "metric_precision": dataset.metric_precision,
+            "metric_recall": dataset.metric_recall,
+            "metric_f1": dataset.metric_f1,
+            "metric_mean_iou": dataset.metric_mean_iou,
+            "metrics_boxes_total": dataset.metrics_boxes_total,
+            "metrics_images_total": dataset.metrics_images_total,
+        }
+    ```
+3.  **`/api/datasets/{dataset_id}/model`**
+    * Необходим для смены модели для конкретного датасета
+
+4. **`/api/datasets/{dataset_id}/hyperparams`**
+    * Необходим смены гиперпараметров для конкретного датасета
+
+5. **`/api/datasets/{dataset_id}/augmentation`**
+    * Необходим смены параметров аугментации
 
 # GET-запросы
 1. **`/api/datasets/{dataset_id}/classes`**
@@ -42,4 +71,76 @@
             }
         ...
     ]
+    ```
+3. **`/api/models`**
+    - возвращает список доступных моделей
+
+4. **`/api/datasets/{dataset_id}/model`**
+    - возвращает то, какая модель выбрана для данного датасета
+
+5. **`/api/datasets/{dataset_id}/next-batch`**
+    - запускает обработку следующего пакета изображений
+
+6. **`/api/datasets/{dataset_id}/hyperparams`**
+    - Необходим для получения текущих настроек гиперпараметров
+    - Возвращает json формата
+     ```json
+         {
+            "epochs": config.epochs,
+            "batch_size": config.batch_size,
+            "learning_rate": config.learning_rate,
+            "imgsz": config.imgsz,
+            "optimizer": config.optimizer
+        }
+    ```
+7. **`/api/datasets/{dataset_id}/metrics`**
+    - Необходим для получения значений метрик
+    - Возвращает json формата
+     ```json
+     [
+            {
+            "version": v.version,
+            "architecture": v.architecture,
+            "epochs": v.epochs,
+            "is_active": v.is_active,
+            "created_at": v.created_at.isoformat(),
+            "precision": v.precision,
+            "recall": v.recall,
+            "f1": v.f1,
+            "map50": v.map50,
+            "map50_95": v.map50_95,
+            "mean_iou": v.mean_iou,
+            "confusion_matrix": json.loads(v.confusion_matrix_json) if v.confusion_matrix_json else None,
+            "mlflow_run_id": v.mlflow_run_id,
+        }
+    ]
+    ```
+8. **`/api/datasets/{dataset_id}/metrics/latest`**
+    - Необходим для получения последних значений метрик
+    - Возвращает json формата
+     ```json
+     {
+            "version": v.version,
+            "architecture": v.architecture,
+            "epochs": v.epochs,
+            "is_active": v.is_active,
+            "created_at": v.created_at.isoformat(),
+            "precision": v.precision,
+            "recall": v.recall,
+            "f1": v.f1,
+            "map50": v.map50,
+            "map50_95": v.map50_95,
+            "mean_iou": v.mean_iou,
+            "confusion_matrix": json.loads(v.confusion_matrix_json) if v.confusion_matrix_json else None,
+            "mlflow_run_id": v.mlflow_run_id,
+    }
+    ```
+9. **`/api/datasets/{dataset_id}/augmentation`**
+    - Необходим для получения параметров аугментаций
+ - Возвращает json формата
+     ```json
+     {
+            "augmentation_enabled": config.augmentation_enabled,
+            "augmentation_threshold": config.augmentation_threshold
+    }
     ```
