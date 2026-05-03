@@ -34,6 +34,28 @@
 
 5. **`/api/datasets/{dataset_id}/augmentation`**
     * Необходим смены параметров аугментации
+6. **`api/train/{dataset_name}`**
+    * Необходим дообучения модели
+7. **`/api/correct/{dataset_name}`**
+    * Необходим для внесения корректировок разметки
+8. **`/api/predict/{dataset_name}/{filename}`**
+    * Необходим для получения предсказанной рамки от модели
+    * возвращает json формата
+    ```json
+    [
+        {
+            "id": i,
+            "class_id": b["class_id"],
+            "label": b["class_name"],
+            "conf": b["confidence"],
+            "x1": int(b["x1"]),
+            "y1": int(b["y1"]),
+            "x2": int(b["x2"]),
+            "y2": int(b["y2"]),
+        }
+        for i, b in enumerate(boxes)
+    ]
+    ```
 
 # GET-запросы
 1. **`/api/datasets/{dataset_id}/classes`**
@@ -137,10 +159,32 @@
     ```
 9. **`/api/datasets/{dataset_id}/augmentation`**
     - Необходим для получения параметров аугментаций
- - Возвращает json формата
+    - Возвращает json формата
      ```json
      {
             "augmentation_enabled": config.augmentation_enabled,
             "augmentation_threshold": config.augmentation_threshold
     }
     ```
+10. **`/api/train/jobs/{job_id}`**
+    - Необходим для получения статуса разметки
+    - Возвращает json формата
+     ```json
+     {
+            "id": job.id,
+            "dataset_id": job.dataset_id,
+            "status": job.status,
+            "error": job.error,
+            "created_at": job.created_at,
+            "started_at": job.started_at,
+            "finished_at": job.finished_at,
+    }
+    ```
+11. **`/api/datasets/{dataset_name}/images`**
+    - Необходим для получения списка изображений датасета
+    - Возвращает json формата
+     ```json
+     {"dataset": dataset_name, "images": files}
+    ```
+12. **`/api/datasets/{dataset_name}/images/{filename}`**
+    - Необходим для получения конкретного изображения из датасета
