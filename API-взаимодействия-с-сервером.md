@@ -1,74 +1,45 @@
 # POST запросы
 
-1.  **`/upload/{dataset_name}`**
-    * Принимает список файлов, содержащих датасет.
-    * Сохраняет датасет в папке `datasets/{dataset_name}`.
-    * Возвращает JSON вида:
-    
-    ```json
-    {
-      "dataset": "Имя датасета",
-      "uploaded": [
-        {
-          "filename": "image1.jpg",
-          "path": "datasets/name/image1.jpg"
-        }
-      ]
-    }
-    ```
+1.  **`/api/datasets/{dataset_id}/classes`**
+    * Принимает список классов датасетв в формате json.
+    * сохраняет их в базе данных
 
 2.  **`/predict/{dataset_name}`**
-    * Принимает JSON вида
-    ```json
-    ["image1.jpg", "image2.jpg"]
-    ``` 
-    * Отправляет файлы в модель для разметки.
-    * Возвращает JSON с аннотациями:
-    
+
+# GET-запросы
+1. **`/api/datasets/{dataset_id}/classes`**
+    - необходим для получения списка классов в датасете
+    - возвращает json формата
     ```json
     [
-      {
-        "filename": "image1.jpg",
-        "annotations": [
-          {
-            "class_id": 0,
-            "class_name": "cat",
-            "confidence": 0.863,
-            "x1": 54, "y1": 28, "x2": 713, "y2": 875
-          }
-        ]
-      }
+        {"class_id": c.class_id, "name": c.name, "color": c.color}
+        ...
     ]
     ```
-
-3.  **`/train/{dataset_name}`**
-    * Принимает JSON вида
-    ```json
-    ["image1.jpg", "image2.jpg"]
-    ``` 
-    * Дообучает модель.
-    * Возвращает статус:
-    
-    ```json
-    {
-      "status": "ok",
-      "dataset": "dataset_name"
-    }
-    ```
-# GET-запросы
-1. **`/api/{getDatasets}`**
+2. **`/api/getDatasets`**
+    - необходим для получения списка загруженных датасетов
     - возвращает json формата
     ```json
     [
         {
-            "id": 1,
-            "name": "Первый датасет",
-            "status": { "id": 0, "name": "Just load" },
-            "total_size": 3000,
-            "inwork_size": 0,
-            "path": "/asd/asdd/hello_world-dataset-0",
-            "average_percent_success": 0.0
-        },
+                "id": ds.id,
+                "name": ds.name,
+                "status": {
+                    "id": status.id,
+                    "name": status.name
+                },
+                "total_size": ds.total_size,
+                "inwork_size": ds.inwork_size,
+                "path": ds.path,
+                "average_percent_success": ds.average_percent_success,
+                "current_model_architecture": ds.current_model_architecture,
+                "metric_precision": ds.metric_precision,
+                "metric_recall": ds.metric_recall,
+                "metric_f1": ds.metric_f1,
+                "metric_mean_iou": ds.metric_mean_iou,
+                "metrics_boxes_total": ds.metrics_boxes_total,
+                "metrics_images_total": ds.metrics_images_total,
+            }
         ...
     ]
     ```
